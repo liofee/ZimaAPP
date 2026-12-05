@@ -30,7 +30,7 @@ x-casaos:
   index: /
   port_map: "9091"
   scheme: http
-  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/transmission-1.png
+  icon: icon.png
   title:
     en_US: Transmission
     zh_CN: Transmission

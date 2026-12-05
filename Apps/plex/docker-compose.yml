@@ -33,7 +33,7 @@ x-casaos:
   index: /web
   port_map: "32400"
   scheme: http
-  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/plex-1.png
+  icon: icon.png
   title:
     en_US: Plex
     zh_CN: Plex

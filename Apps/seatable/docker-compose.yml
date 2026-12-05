@@ -406,7 +406,7 @@ x-casaos:
   index: /
   port_map: "8081"
   scheme: http
-  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/seatable-1.png
+  icon: icon.png
   title:
     en_US: SeaTable
     zh_CN: SeaTable

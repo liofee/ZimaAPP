@@ -31,7 +31,7 @@ x-casaos:
   index: /
   port_map: "3002"
   scheme: https
-  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/obsidian-1.png
+  icon: icon.png
   title:
     en_US: Obsidian
     zh_CN: Obsidian

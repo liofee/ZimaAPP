@@ -27,7 +27,7 @@ x-casaos:
   index: /
   port_map: "8080"
   scheme: http
-  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/qbittorrent-1.png
+  icon: icon.png
   title:
     en_US: qBittorrent
     zh_CN: qBittorrent

@@ -2,7 +2,7 @@ name: seatable
 
 services:
   seatable-server:
-    image: seatable/seatable-enterprise:7.0.15
+    image: hub.1panel.dev/seatable/seatable-enterprise:7.0.15
     container_name: seatable-server
     restart: unless-stopped
     ports:
@@ -63,7 +63,7 @@ services:
       timeout: 10s
 
   dtable-server:
-    image: seatable/dtable-server-js:7.0.14
+    image: hub.1panel.dev/seatable/dtable-server-js:7.0.14
     container_name: dtable-server
     restart: unless-stopped
     volumes:
@@ -106,7 +106,7 @@ services:
       timeout: 10s
 
   mariadb:
-    image: mariadb:11.8.9-noble
+    image: hub.1panel.dev/library/mariadb:11.8.9-noble
     container_name: mariadb
     restart: unless-stopped
     command: ["mariadbd", "--innodb_snapshot_isolation=OFF", "--max-allowed-packet=32M"]
@@ -136,7 +136,7 @@ services:
       timeout: 10s
 
   redis:
-    image: redis:8.10-trixie
+    image: hub.1panel.dev/library/redis:8.10-trixie
     container_name: redis
     restart: unless-stopped
     environment:
@@ -154,7 +154,7 @@ services:
       timeout: 5s
 
   seatable-automation-worker:
-    image: seatable/automation-worker:7.0.14
+    image: hub.1panel.dev/seatable/automation-worker:7.0.14
     container_name: seatable-automation-worker
     restart: unless-stopped
     volumes:
@@ -197,7 +197,7 @@ services:
         max-file: 3
 
   seadoc:
-    image: seafileltd/sdoc-server:2.0.13
+    image: hub.1panel.dev/seafileltd/sdoc-server:2.0.13
     container_name: seadoc
     restart: unless-stopped
     ports:
@@ -232,7 +232,7 @@ services:
       timeout: 10s
 
   python-scheduler:
-    image: seatable/seatable-python-scheduler:7.0.0
+    image: hub.1panel.dev/seatable/seatable-python-scheduler:7.0.0
     container_name: python-scheduler
     restart: unless-stopped
     environment:
@@ -275,7 +275,7 @@ services:
         max-file: 3
 
   python-starter:
-    image: seatable/seatable-python-starter:7.0.0
+    image: hub.1panel.dev/seatable/seatable-python-starter:7.0.0
     container_name: python-starter
     restart: unless-stopped
     volumes:
@@ -287,7 +287,7 @@ services:
       - REDIS_PASSWORD=${REDIS_PASSWORD}
       - PYTHON_SCHEDULER_URL=http://python-scheduler
       - PYTHON_TRANSFER_DIRECTORY=/tmp
-      - PYTHON_RUNNER_IMAGE=seatable/seatable-python-runner:7.0.1
+      - PYTHON_RUNNER_IMAGE=hub.1panel.dev/seatable/seatable-python-runner:7.0.1
       - PYTHON_STARTER_LOG_LEVEL=WARNING
       - PYTHON_RUNNER_CONTAINER_CPUS=1
       - PYTHON_RUNNER_CONTAINER_MEMORY=1g
@@ -308,14 +308,14 @@ services:
         max-file: 3
 
   python-runner:
-    image: seatable/seatable-python-runner:7.0.1
+    image: hub.1panel.dev/seatable/seatable-python-runner:7.0.1
     container_name: python-runner
     restart: unless-stopped
     networks:
       - runner-net
 
   seatable-html-server:
-    image: seatable/custom-app-server:7.0.13
+    image: hub.1panel.dev/seatable/custom-app-server:7.0.13
     container_name: seatable-html-server
     restart: unless-stopped
     volumes:
@@ -356,7 +356,7 @@ services:
       start_period: 10s
 
   seatable-ai:
-    image: seatable/seatable-ai:7.0.12
+    image: hub.1panel.dev/seatable/seatable-ai:7.0.12
     container_name: seatable-ai
     restart: unless-stopped
     volumes:

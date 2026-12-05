@@ -9,4 +9,6 @@
 # 临时素材与构建产物
 hd-icons/
 seatable-tmp/
+.cache/
+dist/
 *.tar.gz

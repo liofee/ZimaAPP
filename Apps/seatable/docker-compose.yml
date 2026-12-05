@@ -421,7 +421,6 @@ x-casaos:
   category: Productivity
   architectures:
     - amd64
-    - arm64
   version: "1.0.0"
   update_at: "2026-12-05"
   release_notes:

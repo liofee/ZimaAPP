@@ -1,0 +1,31 @@
+{
+  "tagline": "Personal media server to stream movies, TV shows and music",
+  "description": "Plex organizes your movies, TV shows, music and photos, and streams them to all your devices over the home network or remotely. This package uses the LinuxServer.io image with host networking and Intel QuickSync device passthrough for hardware transcoding.",
+  "author": "Liofee",
+  "developer": "Plex, Inc. / LinuxServer.io",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-05",
+  "tips": {
+    "before_install": "Media libraries are mounted at /movies and /tv (host: /DATA/Movies, /DATA/TV), and transcoding cache at /transcode. Open the WebUI at port 32400 and sign in with your Plex account to complete setup. Hardware transcoding requires an Intel GPU; remove the /dev/dri device passthrough if the host has no integrated graphics."
+  },
+  "website": "https://www.plex.tv/",
+  "repo": "https://github.com/plexinc/pms-docker",
+  "docs": "https://docs.linuxserver.io/images/docker-plex/",
+  "title": "Plex",
+  "release_note": "First release in Liofee App Store.",
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "id": "com.liofee.plex",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 173919849,
+    "arm64": 166162082
+  }
+}

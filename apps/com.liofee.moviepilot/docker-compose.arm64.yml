@@ -1,0 +1,47 @@
+name: moviepilot
+
+services:
+  moviepilot:
+    image: jxxghp/moviepilot-v3:latest@sha256:5ff2cb46c9b9e53b56459a14f651ccfb4232bc566ac8c2cf0f89b3fb59feccb9
+    container_name: moviepilot-v3
+    hostname: moviepilot-v3
+    stdin_open: true
+    tty: true
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/moviepilot/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/moviepilot/core
+        target: /moviepilot/.cloakbrowser
+      - type: bind
+        source: /DATA
+        target: /media
+    environment:
+      - NGINX_PORT=3000
+      - PORT=3001
+      - PUID=0
+      - PGID=0
+      - UMASK=000
+      - TZ=Asia/Shanghai
+    restart: always
+    stop_grace_period: 120s
+
+x-casaos:
+  id: com.liofee.moviepilot
+  main: moviepilot
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages/apps/com.liofee.moviepilot/assets/icon.png
+  title:
+    en_US: MoviePilot
+    zh_CN: MoviePilot
+  version: "1.0.0"

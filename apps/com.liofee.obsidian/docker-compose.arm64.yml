@@ -1,0 +1,38 @@
+name: obsidian
+
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest@sha256:7e0a34a57a939637bd79b6ed41d0a02d906583ad12e8c1180e71d92c1abd93ca
+    container_name: obsidian
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - CUSTOM_USER=${OBSIDIAN_USER}
+      - PASSWORD=${OBSIDIAN_PASS}
+      - LC_ALL=zh_CN.UTF-8
+    volumes:
+      - type: bind
+        source: /DATA/AppData/obsidian/config
+        target: /config
+      - type: bind
+        source: /DATA/Notes
+        target: /notes
+    ports:
+      - target: 3001
+        published: "3002"
+        protocol: tcp
+    shm_size: "1gb"
+    restart: unless-stopped
+
+x-casaos:
+  id: com.liofee.obsidian
+  main: obsidian
+  index: /
+  port_map: "3002"
+  scheme: https
+  icon: https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages/apps/com.liofee.obsidian/assets/icon.png
+  title:
+    en_US: Obsidian
+    zh_CN: Obsidian
+  version: "1.0.0"

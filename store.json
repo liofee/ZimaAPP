@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "store_id": "liofee-appstore",
+  "name": "Liofee App Store",
+  "description": "Self-hosted apps for ZimaOS, each one installed and logged into on a real machine before it is listed here.",
+  "maintainer": "Liofee",
+  "url": "https://github.com/liofee/ZimaAPP"
+}

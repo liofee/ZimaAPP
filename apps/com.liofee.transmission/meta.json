@@ -1,0 +1,31 @@
+{
+  "tagline": "Lightweight BitTorrent client with a web interface",
+  "description": "Transmission is a fast, easy and free BitTorrent client with a built-in web interface, torrent queueing, encryption, peer exchange, magnet link support and a watch folder for automatic torrent loading. This image is provided by the LinuxServer.io team.",
+  "author": "Liofee",
+  "developer": "Transmission Project / LinuxServer.io",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-05",
+  "tips": {
+    "before_install": "Credentials are configured in .env (TRANSMISSION_USER / TRANSMISSION_PASS). To change them, update the variables and recreate the container. If the WebUI refuses remote connections, disable rpc-host-whitelist in /config/settings.json."
+  },
+  "website": "https://transmissionbt.com/",
+  "repo": "https://github.com/transmission/transmission",
+  "docs": "https://docs.linuxserver.io/images/docker-transmission/",
+  "title": "Transmission",
+  "release_note": "First release in Liofee App Store.",
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "id": "com.liofee.transmission",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 34047936,
+    "arm64": 35081542
+  }
+}

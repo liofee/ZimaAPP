@@ -1,0 +1,31 @@
+{
+  "tagline": "Free and open-source BitTorrent client with a web UI",
+  "description": "qBittorrent is a free, open-source BitTorrent client programmed in C++/Qt, based on libtorrent-rasterbar. It features a polished Web UI, torrent queueing, RSS support, a built-in search engine, bandwidth scheduling and IP filtering. This image is provided by the LinuxServer.io team.",
+  "author": "Liofee",
+  "developer": "qBittorrent Project / LinuxServer.io",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-05",
+  "tips": {
+    "before_install": "The download directory is mounted to /downloads in the container, mapped to /DATA/Downloads on the host. Ensure this folder exists and is writable by PUID/PGID 1000. On first launch the WebUI username is admin; a temporary password is printed to the container log. Change it after logging in."
+  },
+  "website": "https://www.qbittorrent.org/",
+  "repo": "https://github.com/qbittorrent/qBittorrent",
+  "docs": "https://docs.linuxserver.io/images/docker-qbittorrent/",
+  "title": "qBittorrent",
+  "release_note": "First release in Liofee App Store.",
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "id": "com.liofee.qbittorrent",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 103098368,
+    "arm64": 101646566
+  }
+}

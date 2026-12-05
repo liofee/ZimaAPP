@@ -1,0 +1,31 @@
+{
+  "tagline": "Automated NAS media library management for movie and TV series",
+  "description": "MoviePilot is a FastAPI + Vue3 based automation tool that handles subscriptions, downloads, renaming, library organization and metadata scraping for movies and TV series. This is the V3 single-container image with built-in SQLite database; PostgreSQL and Redis are optional and not required.",
+  "author": "Liofee",
+  "developer": "jxxghp / MoviePilot Project",
+  "category": "Media",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-05",
+  "tips": {
+    "before_install": "The media root is mounted at /media (host: /DATA), covering both the download directory and the media library; keep them under this same root to enable hard links. Config, database and logs are stored in /config, browser kernel in /moviepilot/.cloakbrowser. On first visit to port 3000, create the admin account, password and API key on the initialization page."
+  },
+  "website": "https://wiki.movie-pilot.org/",
+  "repo": "https://github.com/jxxghp/MoviePilot",
+  "docs": "https://wiki.movie-pilot.org/install",
+  "title": "MoviePilot",
+  "release_note": "First release in Liofee App Store.",
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "id": "com.liofee.moviepilot",
+  "version": "1.0.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 767825317,
+    "arm64": 752806793
+  }
+}

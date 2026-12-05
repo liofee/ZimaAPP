@@ -1,0 +1,37 @@
+name: transmission
+
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - PEERPORT=51413
+      - USER=${TRANSMISSION_USER}
+      - PASS=${TRANSMISSION_PASS}
+    volumes:
+      - type: bind
+        source: /DATA/AppData/transmission/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+      - type: bind
+        source: /DATA/AppData/transmission/watch
+        target: /watch
+    network_mode: host
+    restart: unless-stopped
+
+x-casaos:
+  id: com.liofee.transmission
+  main: transmission
+  index: /
+  port_map: "9091"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages/apps/com.liofee.transmission/assets/icon.png
+  title:
+    en_US: Transmission
+    zh_CN: Transmission
+  version: "1.0.0"

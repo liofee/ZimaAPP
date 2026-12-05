@@ -1,0 +1,31 @@
+{
+  "tagline": "Local-first markdown note-taking and knowledge graph",
+  "description": "Obsidian is a local-first markdown note-taking app that links notes into a knowledge graph, with hundreds of community plugins and themes. This LinuxServer.io image streams the desktop to the browser over Selkies (KasmVNC).",
+  "author": "Liofee",
+  "developer": "Obsidian / LinuxServer.io",
+  "category": "Productivity",
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "update_at": "2026-12-05",
+  "tips": {
+    "before_install": "Accessed over HTTPS on port 3002 with a self-signed certificate; accept the browser warning on first open. Basic auth credentials are configured in .env (OBSIDIAN_USER / OBSIDIAN_PASS); update the variables and recreate the container to change them. Notes vaults are stored under /notes (host /DATA/Notes), settings under /config. The 1gb shared memory is required for Electron. Mount /dev/dri if you want GPU acceleration."
+  },
+  "website": "https://obsidian.md/",
+  "repo": "https://github.com/obsidianmd",
+  "docs": "https://docs.linuxserver.io/images/docker-obsidian/",
+  "title": "Obsidian",
+  "release_note": "First release in Liofee App Store.",
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "id": "com.liofee.obsidian",
+  "version": "1.0.0",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 876227636,
+    "arm64": 858799039
+  }
+}

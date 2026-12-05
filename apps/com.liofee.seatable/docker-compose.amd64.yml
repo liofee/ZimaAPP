@@ -1,0 +1,402 @@
+name: seatable
+
+services:
+  seatable-server:
+    image: seatable/seatable-enterprise:7.0.15@sha256:569479936f84759559f64d71f377a1aee60ae7f1c329463d2d935dd50addba1f
+    container_name: seatable-server
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "8081"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/shared
+        target: /shared
+      - type: bind
+        source: ./config/seatable-nginx.conf
+        target: /etc/nginx/sites-enabled/default
+      - type: bind
+        source: ./seatable-license.txt
+        target: /shared/seatable/seatable-license.txt
+        read_only: false
+        bind:
+          create_host_path: false
+    environment:
+      - SEATABLE_MYSQL_DB_HOST=mariadb
+      - SEATABLE_MYSQL_DB_PORT=3306
+      - SEATABLE_MYSQL_DB_USER=root
+      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
+      - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
+      - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
+      - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - SECRET_KEY=${SECRET_KEY}
+      - SEATABLE_SERVER_HOSTNAME=${SEATABLE_SERVER_HOSTNAME}
+      - SEATABLE_SERVER_PROTOCOL=http
+      - SEATABLE_ADMIN_EMAIL=${SEATABLE_ADMIN_EMAIL}
+      - SEATABLE_ADMIN_PASSWORD=${SEATABLE_ADMIN_PASSWORD}
+      - TIME_ZONE=Asia/Shanghai
+      - ENABLE_PYTHON_SCRIPT=true
+      - PYTHON_SCHEDULER_URL=http://python-scheduler
+      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
+      - ENABLE_SEATABLE_AI=true
+      - INNER_SEATABLE_AI_SERVER_URL=http://seatable-ai:8888
+      - ENABLE_SEADOC=true
+      - SEADOC_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}:6240
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - frontend-net
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8000 || exit 1"]
+      interval: 20s
+      retries: 3
+      start_period: 30s
+      timeout: 10s
+
+  dtable-server:
+    image: seatable/dtable-server-js:7.0.14@sha256:62a4d5b5da5a034c281e79bf3681aa8b3eff283c79d277169c2b21f51c6d694a
+    container_name: dtable-server
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/shared
+        target: /shared
+      - type: bind
+        source: ./seatable-license.txt
+        target: /shared/seatable/seatable-license.txt
+        read_only: false
+        bind:
+          create_host_path: false
+    environment:
+      - SEATABLE_MYSQL_DB_HOST=mariadb
+      - SEATABLE_MYSQL_DB_PORT=3306
+      - SEATABLE_MYSQL_DB_USER=root
+      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
+      - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - TZ=Asia/Shanghai
+      - INNER_DTABLE_WEB_SERVICE_URL=http://seatable-server:80
+      - INNER_DTABLE_DB_URL=http://seatable-server:7777
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seatable-server:
+        condition: service_healthy
+    networks:
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:5000/ping || exit 1"]
+      interval: 20s
+      retries: 3
+      start_period: 30s
+      timeout: 10s
+
+  mariadb:
+    image: mariadb:11.8.9-noble@sha256:6e562000e74ce36a9c7cc1302e462c271e3e3a5e0e7ae0ec2ab5f71f0f586f02
+    container_name: mariadb
+    restart: unless-stopped
+    command: ["mariadbd", "--innodb_snapshot_isolation=OFF", "--max-allowed-packet=32M"]
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MARIADB_PASSWORD}
+      - MYSQL_LOG_CONSOLE=true
+      - MARIADB_AUTO_UPGRADE=1
+      - TZ=Asia/Shanghai
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/mariadb
+        target: /var/lib/mysql
+    networks:
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD", "/usr/local/bin/healthcheck.sh", "--connect", "--mariadbupgrade", "--innodb_initialized"]
+      interval: 20s
+      retries: 3
+      start_period: 30s
+      timeout: 10s
+
+  redis:
+    image: redis:8.10-trixie@sha256:c677c447e81389a83b0a1837449d284da7d6de12fe3d00d53f88a3b9e1deed6f
+    container_name: redis
+    restart: unless-stopped
+    environment:
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    command:
+      - /bin/sh
+      - -c
+      - exec redis-server --requirepass "$${REDIS_PASSWORD}" --maxmemory "500mb" --maxmemory-policy allkeys-lru
+    networks:
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 20s
+      retries: 3
+      timeout: 5s
+
+  seatable-automation-worker:
+    image: seatable/automation-worker:7.0.14@sha256:2ea160248e978b7b59b102a8fa96ba8746690f949b268fd7dc8cef6b40c6f678
+    container_name: seatable-automation-worker
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/shared
+        target: /shared
+    environment:
+      - SEATABLE_MYSQL_DB_HOST=mariadb
+      - SEATABLE_MYSQL_DB_PORT=3306
+      - SEATABLE_MYSQL_DB_USER=root
+      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
+      - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
+      - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
+      - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - SECRET_KEY=${SECRET_KEY}
+      - SEATABLE_SERVER_HOSTNAME=127.0.0.1
+      - SEATABLE_SERVER_PROTOCOL=http
+      - TZ=Asia/Shanghai
+      - INNER_DTABLE_WEB_SERVICE_URL=http://seatable-server:80
+      - INNER_DTABLE_SERVER_URL=http://dtable-server:5000
+      - INNER_DTABLE_DB_URL=http://seatable-server:7777
+      - STORAGE_TYPE=disk
+      - ENABLE_PYTHON_SCRIPT=true
+      - SEATABLE_LOG_TO_STDOUT=true
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - backend-seatable-net
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: 3
+
+  seadoc:
+    image: seafileltd/sdoc-server:2.0.13@sha256:f7d1734e780b4a336d70f84bcd6471bb254d615b23adab80373e9d7cb52df50b
+    container_name: seadoc
+    restart: unless-stopped
+    ports:
+      - target: 80
+        published: "6240"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/seadoc
+        target: /shared
+    environment:
+      - DB_HOST=mariadb
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=${MARIADB_PASSWORD}
+      - DB_NAME=dtable_db
+      - TIME_ZONE=Asia/Shanghai
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - NON_ROOT=false
+      - SEAHUB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    networks:
+      - frontend-net
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:80/ping || exit 1"]
+      interval: 20s
+      retries: 3
+      start_period: 30s
+      timeout: 10s
+
+  python-scheduler:
+    image: seatable/seatable-python-scheduler:7.0.0@sha256:b31f55d3caae00be7ba8ad7ec0b765e8a29192c64c13b1f9dea521dec3cb47f9
+    container_name: python-scheduler
+    restart: unless-stopped
+    environment:
+      - TIME_ZONE=Asia/Shanghai
+      - DB_HOST=mariadb
+      - DB_ROOT_PASSWD=${MARIADB_PASSWORD}
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
+      - SEATABLE_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}
+      - PYTHON_SCHEDULER_LOG_LEVEL=WARNING
+      - DELETE_LOG_DAYS=30
+      - PYTHON_SCHEDULER_WINDOW_SECS=300
+      - PYTHON_SCHEDULER_RATE_LIMIT_PERCENT=0.25
+      - PYTHON_STARTER_TOTAL_THREAD_COUNT=10
+      - PYTHON_PROCESS_TIMEOUT=60
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - LOG_TO_STDOUT=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - frontend-net
+      - backend-scheduler-net
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'python3 scheduler.py' && pgrep -f 'python3 flask_server.py'"]
+      interval: 20s
+      retries: 3
+      start_period: 20s
+      timeout: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: 3
+
+  python-starter:
+    image: seatable/seatable-python-starter:7.0.0@sha256:882f2b6ddd2a18217b0e93769d1fca255be41d8e1d58f20bab26ebc7a1611de0
+    container_name: python-starter
+    restart: unless-stopped
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock"
+      - "/tmp:/tmp"
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - PYTHON_SCHEDULER_URL=http://python-scheduler
+      - PYTHON_TRANSFER_DIRECTORY=/tmp
+      - PYTHON_RUNNER_IMAGE=seatable/seatable-python-runner:7.0.1
+      - PYTHON_STARTER_LOG_LEVEL=WARNING
+      - PYTHON_RUNNER_CONTAINER_CPUS=1
+      - PYTHON_RUNNER_CONTAINER_MEMORY=1g
+      - PYTHON_PROCESS_TIMEOUT=60
+      - PYTHON_RUNNER_READ_ONLY_FILESYSTEM=true
+      - PYTHON_RUNNER_TMPFS_MOUNT_SIZE_IN_BYTES=104857600
+      - PYTHON_RUNNER_DROPPED_CAPABILITIES=CAP_NET_RAW
+      - PYTHON_RUNNER_NO_NEW_PRIVILEGES=true
+      - REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+      - LOG_TO_STDOUT=true
+    networks:
+      - backend-scheduler-net
+      - backend-seatable-net
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: 3
+
+  python-runner:
+    image: seatable/seatable-python-runner:7.0.1@sha256:ca1dc59a3a1b88558101902fefcb07217d3d2dce27e98dbf6f282ee1f5637e52
+    container_name: python-runner
+    restart: unless-stopped
+    networks:
+      - runner-net
+
+  seatable-html-server:
+    image: seatable/custom-app-server:7.0.13@sha256:907f6da985d28e616a6eb965149681bb998fceb9afcbb8f1e916fdeeffa21899
+    container_name: seatable-html-server
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/shared
+        target: /shared
+    environment:
+      - TZ=Asia/Shanghai
+      - SEATABLE_MYSQL_DB_HOST=mariadb
+      - SEATABLE_MYSQL_DB_PORT=3306
+      - SEATABLE_MYSQL_DB_USER=root
+      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
+      - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
+      - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
+      - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - INNER_DTABLE_SERVER_URL=http://dtable-server:5000
+      - INNER_DTABLE_DB_URL=http://seatable-server:7777
+      - DTABLE_WEB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
+      - NON_ROOT=false
+      - SEATABLE_LOG_TO_STDOUT=true
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - frontend-net
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://127.0.0.1:8088/ping || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  seatable-ai:
+    image: seatable/seatable-ai:7.0.12@sha256:60b09261ec5c9c3a9b4159dedffc9baff838dbc9553668076bdc8f114bd0bef5
+    container_name: seatable-ai
+    restart: unless-stopped
+    volumes:
+      - type: bind
+        source: /DATA/AppData/seatable/shared
+        target: /shared
+    environment:
+      - TIME_ZONE=Asia/Shanghai
+      - SEATABLE_MYSQL_DB_HOST=mariadb
+      - SEATABLE_MYSQL_DB_PORT=3306
+      - SEATABLE_MYSQL_DB_USER=root
+      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
+      - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
+      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
+      - SEATABLE_AI_LLM_TIMEOUT=180
+    depends_on:
+      - mariadb
+      - redis
+    networks:
+      - backend-seatable-net
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail http://localhost:8888 || exit 1"]
+      interval: 20s
+      retries: 3
+      start_period: 30s
+      timeout: 10s
+
+networks:
+  frontend-net:
+    name: frontend-net
+  backend-seatable-net:
+    name: backend-seatable-net
+  backend-scheduler-net:
+    name: backend-scheduler-net
+  runner-net:
+    name: runner-net
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"
+
+x-casaos:
+  id: com.liofee.seatable
+  main: seatable-server
+  index: /
+  port_map: "8081"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages/apps/com.liofee.seatable/assets/icon.png
+  title:
+    en_US: SeaTable
+    zh_CN: SeaTable
+  version: "1.0.0"

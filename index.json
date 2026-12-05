@@ -1,0 +1,133 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-05T16:53:36Z",
+  "app_count": 6,
+  "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
+  "apps": [
+    {
+      "id": "com.liofee.moviepilot",
+      "title": "MoviePilot",
+      "tagline": "Automated NAS media library management for movie and TV series",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Liofee",
+      "developer": "jxxghp / MoviePilot Project",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.liofee.moviepilot/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.moviepilot/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.moviepilot/meta.json",
+      "content_hash": "01b79ca3",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.liofee.obsidian",
+      "title": "Obsidian",
+      "tagline": "Local-first markdown note-taking and knowledge graph",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Liofee",
+      "developer": "Obsidian / LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.liofee.obsidian/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.obsidian/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.obsidian/meta.json",
+      "content_hash": "04b089ba",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.liofee.plex",
+      "title": "Plex",
+      "tagline": "Personal media server to stream movies, TV shows and music",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Liofee",
+      "developer": "Plex, Inc. / LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.liofee.plex/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.plex/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.plex/meta.json",
+      "content_hash": "6a930c56",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.liofee.qbittorrent",
+      "title": "qBittorrent",
+      "tagline": "Free and open-source BitTorrent client with a web UI",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Liofee",
+      "developer": "qBittorrent Project / LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.liofee.qbittorrent/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.qbittorrent/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.qbittorrent/meta.json",
+      "content_hash": "f041244e",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.liofee.seatable",
+      "title": "SeaTable",
+      "tagline": "Self-hosted no-code database and collaborative spreadsheet",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "Liofee",
+      "developer": "SeaTable GmbH",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/com.liofee.seatable/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.seatable/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.seatable/meta.json",
+      "content_hash": "d45fd969",
+      "version": "1.0.0"
+    },
+    {
+      "id": "com.liofee.transmission",
+      "title": "Transmission",
+      "tagline": "Lightweight BitTorrent client with a web interface",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "Liofee",
+      "developer": "Transmission Project / LinuxServer.io",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.liofee.transmission/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.liofee.transmission/docker-compose.yml",
+      "meta_url": "/apps/com.liofee.transmission/meta.json",
+      "content_hash": "50aa2275",
+      "version": "1.0.0"
+    }
+  ]
+}

@@ -2,7 +2,7 @@ name: seatable
 
 services:
   seatable-server:
-    image: seatable/seatable-enterprise:7.0.15@sha256:569479936f84759559f64d71f377a1aee60ae7f1c329463d2d935dd50addba1f
+    image: hub.1panel.dev/seatable/seatable-enterprise:7.0.15@sha256:569479936f84759559f64d71f377a1aee60ae7f1c329463d2d935dd50addba1f
     container_name: seatable-server
     restart: unless-stopped
     ports:
@@ -63,7 +63,7 @@ services:
       timeout: 10s
 
   dtable-server:
-    image: seatable/dtable-server-js:7.0.14@sha256:62a4d5b5da5a034c281e79bf3681aa8b3eff283c79d277169c2b21f51c6d694a
+    image: hub.1panel.dev/seatable/dtable-server-js:7.0.14@sha256:62a4d5b5da5a034c281e79bf3681aa8b3eff283c79d277169c2b21f51c6d694a
     container_name: dtable-server
     restart: unless-stopped
     volumes:
@@ -106,7 +106,7 @@ services:
       timeout: 10s
 
   mariadb:
-    image: mariadb:11.8.9-noble@sha256:6e562000e74ce36a9c7cc1302e462c271e3e3a5e0e7ae0ec2ab5f71f0f586f02
+    image: hub.1panel.dev/library/mariadb:11.8.9-noble@sha256:6e562000e74ce36a9c7cc1302e462c271e3e3a5e0e7ae0ec2ab5f71f0f586f02
     container_name: mariadb
     restart: unless-stopped
     command: ["mariadbd", "--innodb_snapshot_isolation=OFF", "--max-allowed-packet=32M"]
@@ -129,7 +129,7 @@ services:
       timeout: 10s
 
   redis:
-    image: redis:8.10-trixie@sha256:c677c447e81389a83b0a1837449d284da7d6de12fe3d00d53f88a3b9e1deed6f
+    image: hub.1panel.dev/library/redis:8.10-trixie@sha256:c677c447e81389a83b0a1837449d284da7d6de12fe3d00d53f88a3b9e1deed6f
     container_name: redis
     restart: unless-stopped
     environment:
@@ -147,7 +147,7 @@ services:
       timeout: 5s
 
   seatable-automation-worker:
-    image: seatable/automation-worker:7.0.14@sha256:2ea160248e978b7b59b102a8fa96ba8746690f949b268fd7dc8cef6b40c6f678
+    image: hub.1panel.dev/seatable/automation-worker:7.0.14@sha256:2ea160248e978b7b59b102a8fa96ba8746690f949b268fd7dc8cef6b40c6f678
     container_name: seatable-automation-worker
     restart: unless-stopped
     volumes:
@@ -190,7 +190,7 @@ services:
         max-file: 3
 
   seadoc:
-    image: seafileltd/sdoc-server:2.0.13@sha256:f7d1734e780b4a336d70f84bcd6471bb254d615b23adab80373e9d7cb52df50b
+    image: hub.1panel.dev/seafileltd/sdoc-server:2.0.13@sha256:f7d1734e780b4a336d70f84bcd6471bb254d615b23adab80373e9d7cb52df50b
     container_name: seadoc
     restart: unless-stopped
     ports:
@@ -225,7 +225,7 @@ services:
       timeout: 10s
 
   python-scheduler:
-    image: seatable/seatable-python-scheduler:7.0.0@sha256:b31f55d3caae00be7ba8ad7ec0b765e8a29192c64c13b1f9dea521dec3cb47f9
+    image: hub.1panel.dev/seatable/seatable-python-scheduler:7.0.0@sha256:b31f55d3caae00be7ba8ad7ec0b765e8a29192c64c13b1f9dea521dec3cb47f9
     container_name: python-scheduler
     restart: unless-stopped
     environment:
@@ -264,7 +264,7 @@ services:
         max-file: 3
 
   python-starter:
-    image: seatable/seatable-python-starter:7.0.0@sha256:882f2b6ddd2a18217b0e93769d1fca255be41d8e1d58f20bab26ebc7a1611de0
+    image: hub.1panel.dev/seatable/seatable-python-starter:7.0.0@sha256:882f2b6ddd2a18217b0e93769d1fca255be41d8e1d58f20bab26ebc7a1611de0
     container_name: python-starter
     restart: unless-stopped
     volumes:
@@ -276,7 +276,7 @@ services:
       - REDIS_PASSWORD=${REDIS_PASSWORD}
       - PYTHON_SCHEDULER_URL=http://python-scheduler
       - PYTHON_TRANSFER_DIRECTORY=/tmp
-      - PYTHON_RUNNER_IMAGE=seatable/seatable-python-runner:7.0.1
+      - PYTHON_RUNNER_IMAGE=hub.1panel.dev/seatable/seatable-python-runner:7.0.1
       - PYTHON_STARTER_LOG_LEVEL=WARNING
       - PYTHON_RUNNER_CONTAINER_CPUS=1
       - PYTHON_RUNNER_CONTAINER_MEMORY=1g
@@ -297,14 +297,14 @@ services:
         max-file: 3
 
   python-runner:
-    image: seatable/seatable-python-runner:7.0.1@sha256:ca1dc59a3a1b88558101902fefcb07217d3d2dce27e98dbf6f282ee1f5637e52
+    image: hub.1panel.dev/seatable/seatable-python-runner:7.0.1@sha256:ca1dc59a3a1b88558101902fefcb07217d3d2dce27e98dbf6f282ee1f5637e52
     container_name: python-runner
     restart: unless-stopped
     networks:
       - runner-net
 
   seatable-html-server:
-    image: seatable/custom-app-server:7.0.13@sha256:907f6da985d28e616a6eb965149681bb998fceb9afcbb8f1e916fdeeffa21899
+    image: hub.1panel.dev/seatable/custom-app-server:7.0.13@sha256:907f6da985d28e616a6eb965149681bb998fceb9afcbb8f1e916fdeeffa21899
     container_name: seatable-html-server
     restart: unless-stopped
     volumes:
@@ -345,7 +345,7 @@ services:
       start_period: 10s
 
   seatable-ai:
-    image: seatable/seatable-ai:7.0.12@sha256:60b09261ec5c9c3a9b4159dedffc9baff838dbc9553668076bdc8f114bd0bef5
+    image: hub.1panel.dev/seatable/seatable-ai:7.0.12@sha256:60b09261ec5c9c3a9b4159dedffc9baff838dbc9553668076bdc8f114bd0bef5
     container_name: seatable-ai
     restart: unless-stopped
     volumes:

@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.seatable",
   "title": "SeaTable",
-  "release_note": "首次收录到乐飞应用商店。",
   "tagline": "私有化部署的无代码数据库与协同表格",
   "description": "SeaTable 是一款私有化部署的灵活数据库，采用类表格界面，支持看板、甘特图、表单、日历、公式与自动化。本企业版包在同一 compose 内集成 SeaTable Server、dtable-server、自动化 worker、MariaDB、Redis，以及 Seadoc 文档服务、Python 脚本管道、自定义 HTML 应用服务和 SeaTable AI 后端。",
+  "release_note": "首次收录到乐飞应用商店。",
   "tips": {
     "before_install": "首次启动前请在 .env 中填写密钥（数据库/Redis 密码、JWT 与 SECRET 密钥、管理员邮箱与密码、主机地址）；全新部署可复制 .env.example 为 .env。授权文件 seatable-license.txt 需放在本 compose 同级目录。管理员账号密码在 .env 中配置（SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD）。SEATABLE_SERVER_HOSTNAME 默认为内网地址，外网访问时需同步修改主机地址及派生的 Seadoc/Web 地址。Seadoc 占用端口 6240。AI 后端已启用，需在管理后台配置大模型服务商与 API Key。数据持久化在 /DATA/AppData/seatable 下。"
   }

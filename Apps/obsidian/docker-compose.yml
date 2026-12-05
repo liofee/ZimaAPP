@@ -1,0 +1,61 @@
+name: obsidian
+
+services:
+  obsidian:
+    image: lscr.io/linuxserver/obsidian:latest
+    container_name: obsidian
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - CUSTOM_USER=${OBSIDIAN_USER}
+      - PASSWORD=${OBSIDIAN_PASS}
+      - LC_ALL=zh_CN.UTF-8
+    volumes:
+      - type: bind
+        source: /DATA/AppData/obsidian/config
+        target: /config
+      - type: bind
+        source: /DATA/Notes
+        target: /notes
+    ports:
+      - target: 3001
+        published: "3002"
+        protocol: tcp
+    shm_size: "1gb"
+    restart: unless-stopped
+
+x-casaos:
+  id: com.liofee.obsidian
+  main: obsidian
+  index: /
+  port_map: "3002"
+  scheme: https
+  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/obsidian-1.png
+  title:
+    en_US: Obsidian
+    zh_CN: Obsidian
+  tagline:
+    en_US: Local-first markdown note-taking and knowledge graph
+    zh_CN: 本地优先的 Markdown 笔记与知识图谱工具
+  description:
+    en_US: Obsidian is a local-first markdown note-taking app that links notes into a knowledge graph, with hundreds of community plugins and themes. This LinuxServer.io image streams the desktop to the browser over Selkies (KasmVNC).
+    zh_CN: Obsidian 是一款本地优先的 Markdown 笔记应用，可将笔记串联成知识图谱，支持大量社区插件与主题。本 LinuxServer.io 镜像通过 Selkies（KasmVNC）把桌面端推送到浏览器。
+  author: Liofee
+  developer: Obsidian / LinuxServer.io
+  category: Productivity
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-05"
+  release_notes:
+    en_US: First release in Liofee App Store.
+    zh_CN: 首次收录到乐飞应用商店。
+  tips:
+    before_install:
+      en_US: "Accessed over HTTPS on port 3002 with a self-signed certificate; accept the browser warning on first open. Basic auth credentials are configured in .env (OBSIDIAN_USER / OBSIDIAN_PASS); update the variables and recreate the container to change them. Notes vaults are stored under /notes (host /DATA/Notes), settings under /config. The 1gb shared memory is required for Electron. Mount /dev/dri if you want GPU acceleration."
+      zh_CN: "通过 3002 端口以 HTTPS 访问，使用自签证书，首次打开请在浏览器中接受证书警告。基础认证账号密码在 .env 中配置（OBSIDIAN_USER / OBSIDIAN_PASS）；如需修改，调整对应变量后重建容器。笔记库存放在容器 /notes（主机 /DATA/Notes），设置存于 /config。Electron 需要 1GB 共享内存，已内置；如需 GPU 加速可挂载 /dev/dri。"
+  website: https://obsidian.md/
+  repo: https://github.com/obsidianmd
+  docs: https://docs.linuxserver.io/images/docker-obsidian/

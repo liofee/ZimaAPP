@@ -1,0 +1,60 @@
+name: transmission
+
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - PEERPORT=51413
+      - USER=${TRANSMISSION_USER}
+      - PASS=${TRANSMISSION_PASS}
+    volumes:
+      - type: bind
+        source: /DATA/AppData/transmission/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+      - type: bind
+        source: /DATA/AppData/transmission/watch
+        target: /watch
+    network_mode: host
+    restart: unless-stopped
+
+x-casaos:
+  id: com.liofee.transmission
+  main: transmission
+  index: /
+  port_map: "9091"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/transmission-1.png
+  title:
+    en_US: Transmission
+    zh_CN: Transmission
+  tagline:
+    en_US: Lightweight BitTorrent client with a web interface
+    zh_CN: 轻量的 BitTorrent 下载客户端，提供 Web 界面
+  description:
+    en_US: Transmission is a fast, easy and free BitTorrent client with a built-in web interface, torrent queueing, encryption, peer exchange, magnet link support and a watch folder for automatic torrent loading. This image is provided by the LinuxServer.io team.
+    zh_CN: Transmission 是一款快速、简洁、免费的 BitTorrent 客户端，内置 Web 界面，支持下载队列、加密、节点交换、磁力链接以及通过监控目录自动加载种子。本镜像由 LinuxServer.io 团队提供。
+  author: Liofee
+  developer: Transmission Project / LinuxServer.io
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-05"
+  release_notes:
+    en_US: First release in Liofee App Store.
+    zh_CN: 首次收录到乐飞应用商店。
+  tips:
+    before_install:
+      en_US: "Credentials are configured in .env (TRANSMISSION_USER / TRANSMISSION_PASS). To change them, update the variables and recreate the container. If the WebUI refuses remote connections, disable rpc-host-whitelist in /config/settings.json."
+      zh_CN: "登录账号密码在 .env 中配置（TRANSMISSION_USER / TRANSMISSION_PASS）。如需修改，调整对应变量后重建容器即可。若 WebUI 拒绝远程访问，请在 /config/settings.json 中关闭 rpc-host-whitelist。"
+  website: https://transmissionbt.com/
+  repo: https://github.com/transmission/transmission
+  docs: https://docs.linuxserver.io/images/docker-transmission/

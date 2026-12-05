@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "store_id": "liofee-appstore",
+  "name": {
+    "en_US": "Liofee App Store",
+    "zh_CN": "乐飞应用商店"
+  },
+  "description": {
+    "en_US": "Self-hosted apps for ZimaOS, each one installed and logged into on a real machine before it is listed here.",
+    "zh_CN": "适用于 ZimaOS 的自托管应用，每一款在列入此列表前，都已在实体设备上完成安装并登录验证。"
+  },
+  "maintainer": "Liofee",
+  "url": "https://github.com/liofee/ZimaAPP"
+}

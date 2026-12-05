@@ -1,0 +1,70 @@
+name: moviepilot
+
+services:
+  moviepilot:
+    image: jxxghp/moviepilot-v3:latest
+    container_name: moviepilot-v3
+    hostname: moviepilot-v3
+    stdin_open: true
+    tty: true
+    ports:
+      - target: 3000
+        published: "3000"
+        protocol: tcp
+      - target: 3001
+        published: "3001"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/moviepilot/config
+        target: /config
+      - type: bind
+        source: /DATA/AppData/moviepilot/core
+        target: /moviepilot/.cloakbrowser
+      - type: bind
+        source: /DATA
+        target: /media
+    environment:
+      - NGINX_PORT=3000
+      - PORT=3001
+      - PUID=0
+      - PGID=0
+      - UMASK=000
+      - TZ=Asia/Shanghai
+    restart: always
+    stop_grace_period: 120s
+
+x-casaos:
+  id: com.liofee.moviepilot
+  main: moviepilot
+  index: /
+  port_map: "3000"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/movie-pilot-1.png
+  title:
+    en_US: MoviePilot
+    zh_CN: MoviePilot
+  tagline:
+    en_US: Automated NAS media library management for movie and TV series
+    zh_CN: NAS 媒体库自动化管理工具，自动追剧、刮削与整理
+  description:
+    en_US: MoviePilot is a FastAPI + Vue3 based automation tool that handles subscriptions, downloads, renaming, library organization and metadata scraping for movies and TV series. This is the V3 single-container image with built-in SQLite database; PostgreSQL and Redis are optional and not required.
+    zh_CN: MoviePilot 是基于 FastAPI + Vue3 的自动化工具，可完成订阅、下载、重命名、媒体库整理和元信息刮削。本包为 V3 单容器镜像，内置 SQLite 数据库，无需另行部署 PostgreSQL 或 Redis。
+  author: Liofee
+  developer: jxxghp / MoviePilot Project
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-05"
+  release_notes:
+    en_US: First release in Liofee App Store.
+    zh_CN: 首次收录到乐飞应用商店。
+  tips:
+    before_install:
+      en_US: "The media root is mounted at /media (host: /DATA), covering both the download directory and the media library; keep them under this same root to enable hard links. Config, database and logs are stored in /config, browser kernel in /moviepilot/.cloakbrowser. On first visit to port 3000, create the admin account, password and API key on the initialization page."
+      zh_CN: "媒体根目录挂载到容器 /media（主机 /DATA），同时覆盖下载目录与媒体库；如需使用硬链接，请将两者放在该同一根目录下。配置、数据库和日志存放在 /config，浏览器内核存放在 /moviepilot/.cloakbrowser。首次访问 3000 端口时，在初始化页面创建管理员账号、密码并生成 API Key。"
+  website: https://wiki.movie-pilot.org/
+  repo: https://github.com/jxxghp/MoviePilot
+  docs: https://wiki.movie-pilot.org/install

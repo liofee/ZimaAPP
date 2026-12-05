@@ -1,0 +1,57 @@
+name: qbittorrent
+
+services:
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Asia/Shanghai
+      - WEBUI_PORT=8080
+      - TORRENTING_PORT=6881
+    volumes:
+      - type: bind
+        source: /DATA/AppData/qbittorrent/config
+        target: /config
+      - type: bind
+        source: /DATA/Downloads
+        target: /downloads
+    network_mode: host
+    restart: unless-stopped
+    stop_grace_period: "10s"
+
+x-casaos:
+  id: com.liofee.qbittorrent
+  main: qbittorrent
+  index: /
+  port_map: "8080"
+  scheme: http
+  icon: https://cdn.jsdelivr.net/gh/xushier/HD-Icons/border-radius/qbittorrent-1.png
+  title:
+    en_US: qBittorrent
+    zh_CN: qBittorrent
+  tagline:
+    en_US: Free and open-source BitTorrent client with a web UI
+    zh_CN: 免费开源的 BitTorrent 下载客户端，提供 Web 界面
+  description:
+    en_US: qBittorrent is a free, open-source BitTorrent client programmed in C++/Qt, based on libtorrent-rasterbar. It features a polished Web UI, torrent queueing, RSS support, a built-in search engine, bandwidth scheduling and IP filtering. This image is provided by the LinuxServer.io team.
+    zh_CN: qBittorrent 是一款使用 C++/Qt 编写、基于 libtorrent-rasterbar 的免费开源 BitTorrent 客户端，拥有简洁的 Web 界面、下载队列、RSS 订阅、内置搜索、带宽调度和 IP 过滤等功能。本镜像由 LinuxServer.io 团队提供。
+  author: Liofee
+  developer: qBittorrent Project / LinuxServer.io
+  category: Media
+  architectures:
+    - amd64
+    - arm64
+  version: "1.0.0"
+  update_at: "2026-12-05"
+  release_notes:
+    en_US: First release in Liofee App Store.
+    zh_CN: 首次收录到乐飞应用商店。
+  tips:
+    before_install:
+      en_US: "The download directory is mounted to /downloads in the container, mapped to /DATA/Downloads on the host. Ensure this folder exists and is writable by PUID/PGID 1000. On first launch the WebUI username is admin; a temporary password is printed to the container log. Change it after logging in."
+      zh_CN: "下载目录挂载到容器内 /downloads，对应主机 /DATA/Downloads，请确保该目录存在且对 PUID/PGID 1000 可写。首次启动 WebUI 用户名为 admin，临时密码会打印在容器日志中，登录后请立即修改。"
+  website: https://www.qbittorrent.org/
+  repo: https://github.com/qbittorrent/qBittorrent
+  docs: https://docs.linuxserver.io/images/docker-qbittorrent/

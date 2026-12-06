@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.transmission",
   "title": "Transmission",
-  "description": "Transmission 是一款快速、简洁、免费的 BitTorrent 客户端，内置 Web 界面，支持下载队列、加密、节点交换、磁力链接以及通过监控目录自动加载种子。本镜像由 LinuxServer.io 团队提供。",
-  "release_note": "首次收录到乐飞应用商店。",
   "tagline": "轻量的 BitTorrent 下载客户端，提供 Web 界面",
+  "release_note": "首次收录到乐飞应用商店。",
+  "description": "Transmission 是一款快速、简洁、免费的 BitTorrent 客户端，内置 Web 界面，支持下载队列、加密、节点交换、磁力链接以及通过监控目录自动加载种子。本镜像由 LinuxServer.io 团队提供。",
   "tips": {
     "before_install": "登录账号密码在 .env 中配置（TRANSMISSION_USER / TRANSMISSION_PASS）。如需修改，调整对应变量后重建容器即可。若 WebUI 拒绝远程访问，请在 /config/settings.json 中关闭 rpc-host-whitelist。"
   }

@@ -17,7 +17,7 @@ services:
         source: ./config/seatable-nginx.conf
         target: /etc/nginx/sites-enabled/default
       - type: bind
-        source: ./seatable-license.txt
+        source: /DATA/AppData/seatable/seatable-license.txt
         target: /shared/seatable/seatable-license.txt
         read_only: false
         bind:
@@ -71,7 +71,7 @@ services:
         source: /DATA/AppData/seatable/shared
         target: /shared
       - type: bind
-        source: ./seatable-license.txt
+        source: /DATA/AppData/seatable/seatable-license.txt
         target: /shared/seatable/seatable-license.txt
         read_only: false
         bind:

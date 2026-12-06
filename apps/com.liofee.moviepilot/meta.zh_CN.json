@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.moviepilot",
   "title": "MoviePilot",
-  "description": "MoviePilot 是基于 FastAPI + Vue3 的自动化工具，可完成订阅、下载、重命名、媒体库整理和元信息刮削。本包为 V3 单容器镜像，内置 SQLite 数据库，无需另行部署 PostgreSQL 或 Redis。",
-  "release_note": "首次收录到乐飞应用商店。",
   "tagline": "NAS 媒体库自动化管理工具，自动追剧、刮削与整理",
+  "release_note": "首次收录到乐飞应用商店。",
+  "description": "MoviePilot 是基于 FastAPI + Vue3 的自动化工具，可完成订阅、下载、重命名、媒体库整理和元信息刮削。本包为 V3 单容器镜像，内置 SQLite 数据库，无需另行部署 PostgreSQL 或 Redis。",
   "tips": {
     "before_install": "媒体根目录挂载到容器 /media（主机 /DATA），同时覆盖下载目录与媒体库；如需使用硬链接，请将两者放在该同一根目录下。配置、数据库和日志存放在 /config，浏览器内核存放在 /moviepilot/.cloakbrowser。首次访问 3000 端口时，在初始化页面创建管理员账号、密码并生成 API Key。"
   }

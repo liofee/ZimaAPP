@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.plex",
   "title": "Plex",
-  "description": "Plex 可整理你的电影、电视剧、音乐和照片，并通过局域网或远程串流到各类设备。本包采用 LinuxServer.io 镜像，使用主机网络模式，并直通 Intel 核显设备用于硬件转码。",
-  "release_note": "首次收录到乐飞应用商店。",
   "tagline": "个人媒体服务器，串流电影、电视剧与音乐",
+  "release_note": "首次收录到乐飞应用商店。",
+  "description": "Plex 可整理你的电影、电视剧、音乐和照片，并通过局域网或远程串流到各类设备。本包采用 LinuxServer.io 镜像，使用主机网络模式，并直通 Intel 核显设备用于硬件转码。",
   "tips": {
     "before_install": "媒体库挂载到容器 /movies、/tv（主机 /DATA/Movies、/DATA/TV），转码缓存挂载到 /transcode。打开 32400 端口的 WebUI，登录 Plex 账号即可完成初始化。硬件转码需要 Intel 核显；若主机无核显，请移除 /dev/dri 设备直通。"
   }

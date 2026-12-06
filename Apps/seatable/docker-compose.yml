@@ -16,12 +16,6 @@ services:
       - type: bind
         source: ./config/seatable-nginx.conf
         target: /etc/nginx/sites-enabled/default
-      - type: bind
-        source: /DATA/AppData/seatable/seatable-license.txt
-        target: /shared/seatable/seatable-license.txt
-        read_only: false
-        bind:
-          create_host_path: false
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
@@ -70,12 +64,6 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
-      - type: bind
-        source: /DATA/AppData/seatable/seatable-license.txt
-        target: /shared/seatable/seatable-license.txt
-        read_only: false
-        bind:
-          create_host_path: false
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
@@ -428,8 +416,8 @@ x-casaos:
     zh_CN: 首次收录到乐飞应用商店。
   tips:
     before_install:
-      en_US: "Fill in the secrets in .env (database/redis passwords, JWT and secret keys, admin email and password, hostname) before first launch; copy .env.example to .env if starting from scratch. Place the license file at /DATA/AppData/seatable/seatable-license.txt before installing. Admin login is configured in .env (SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD). SEATABLE_SERVER_HOSTNAME defaults to the LAN address; for external access update it and the derived Seadoc/web URLs. Seadoc listens on port 6240. The SeaTable AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
-      zh_CN: "首次启动前请在 .env 中填写密钥（数据库/Redis 密码、JWT 与 SECRET 密钥、管理员邮箱与密码、主机地址）；全新部署可复制 .env.example 为 .env。授权文件 seatable-license.txt 需放在 /DATA/AppData/seatable/seatable-license.txt。管理员账号密码在 .env 中配置（SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD）。SEATABLE_SERVER_HOSTNAME 默认为内网地址，外网访问时需同步修改主机地址及派生的 Seadoc/Web 地址。Seadoc 占用端口 6240。AI 后端已启用，需在管理后台配置大模型服务商与 API Key。数据持久化在 /DATA/AppData/seatable 下。"
+      en_US: "Fill in the secrets in .env (database/redis passwords, JWT and secret keys, admin email and password, hostname) before first launch; copy .env.example to .env if starting from scratch. Place the license file at /DATA/AppData/seatable/shared/seatable/seatable-license.txt before installing. Admin login is configured in .env (SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD). SEATABLE_SERVER_HOSTNAME defaults to the LAN address; for external access update it and the derived Seadoc/web URLs. Seadoc listens on port 6240. The SeaTable AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
+      zh_CN: "首次启动前请在 .env 中填写密钥（数据库/Redis 密码、JWT 与 SECRET 密钥、管理员邮箱与密码、主机地址）；全新部署可复制 .env.example 为 .env。授权文件 seatable-license.txt 需放在 /DATA/AppData/seatable/shared/seatable/seatable-license.txt。管理员账号密码在 .env 中配置（SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD）。SEATABLE_SERVER_HOSTNAME 默认为内网地址，外网访问时需同步修改主机地址及派生的 Seadoc/Web 地址。Seadoc 占用端口 6240。AI 后端已启用，需在管理后台配置大模型服务商与 API Key。数据持久化在 /DATA/AppData/seatable 下。"
   website: https://seatable.com/
   repo: https://github.com/seatable
   docs: https://admin.seatable.com/installation/basic-setup/

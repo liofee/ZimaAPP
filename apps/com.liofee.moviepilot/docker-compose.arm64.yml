@@ -2,7 +2,7 @@ name: moviepilot
 
 services:
   moviepilot:
-    image: jxxghp/moviepilot-v3:latest@sha256:5ff2cb46c9b9e53b56459a14f651ccfb4232bc566ac8c2cf0f89b3fb59feccb9
+    image: jxxghp/moviepilot-v3:latest@sha256:c2c0e6e20e1a968cb0e3c8d7b5e5dbff861d844192c45688c016106c75d9fe17
     container_name: moviepilot-v3
     hostname: moviepilot-v3
     stdin_open: true

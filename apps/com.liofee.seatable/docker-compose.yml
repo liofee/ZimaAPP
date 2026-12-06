@@ -16,31 +16,24 @@ services:
       - type: bind
         source: ./config/seatable-nginx.conf
         target: /etc/nginx/sites-enabled/default
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
-      - SECRET_KEY=${SECRET_KEY}
-      - SEATABLE_SERVER_HOSTNAME=${SEATABLE_SERVER_HOSTNAME}
       - SEATABLE_SERVER_PROTOCOL=http
-      - SEATABLE_ADMIN_EMAIL=${SEATABLE_ADMIN_EMAIL}
-      - SEATABLE_ADMIN_PASSWORD=${SEATABLE_ADMIN_PASSWORD}
       - TIME_ZONE=Asia/Shanghai
       - ENABLE_PYTHON_SCRIPT=true
       - PYTHON_SCHEDULER_URL=http://python-scheduler
-      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
       - ENABLE_SEATABLE_AI=true
       - INNER_SEATABLE_AI_SERVER_URL=http://seatable-ai:8888
       - ENABLE_SEADOC=true
-      - SEADOC_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}:6240
     depends_on:
       mariadb:
         condition: service_healthy
@@ -64,16 +57,15 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - TZ=Asia/Shanghai
       - INNER_DTABLE_WEB_SERVICE_URL=http://seatable-server:80
       - INNER_DTABLE_DB_URL=http://seatable-server:7777
@@ -98,8 +90,9 @@ services:
     container_name: mariadb
     restart: unless-stopped
     command: ["mariadbd", "--innodb_snapshot_isolation=OFF", "--max-allowed-packet=32M"]
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
-      - MYSQL_ROOT_PASSWORD=${MARIADB_PASSWORD}
       - MYSQL_LOG_CONSOLE=true
       - MARIADB_AUTO_UPGRADE=1
       - TZ=Asia/Shanghai
@@ -120,8 +113,8 @@ services:
     image: docker.1panel.live/library/redis:8.10-trixie
     container_name: redis
     restart: unless-stopped
-    environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - /DATA/AppData/seatable/.env
     command:
       - /bin/sh
       - -c
@@ -142,19 +135,17 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
-      - SECRET_KEY=${SECRET_KEY}
       - SEATABLE_SERVER_HOSTNAME=127.0.0.1
       - SEATABLE_SERVER_PROTOCOL=http
       - TZ=Asia/Shanghai
@@ -189,16 +180,15 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/seadoc
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - DB_HOST=mariadb
       - DB_PORT=3306
       - DB_USER=root
-      - DB_PASSWORD=${MARIADB_PASSWORD}
       - DB_NAME=dtable_db
       - TIME_ZONE=Asia/Shanghai
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - NON_ROOT=false
-      - SEAHUB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
     depends_on:
       mariadb:
         condition: service_healthy
@@ -216,15 +206,13 @@ services:
     image: docker.1panel.live/seatable/seatable-python-scheduler:7.0.0
     container_name: python-scheduler
     restart: unless-stopped
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TIME_ZONE=Asia/Shanghai
       - DB_HOST=mariadb
-      - DB_ROOT_PASSWD=${MARIADB_PASSWORD}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
-      - SEATABLE_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}
       - PYTHON_SCHEDULER_LOG_LEVEL=WARNING
       - DELETE_LOG_DAYS=30
       - PYTHON_SCHEDULER_WINDOW_SECS=300
@@ -258,10 +246,11 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "/tmp:/tmp"
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
       - PYTHON_SCHEDULER_URL=http://python-scheduler
       - PYTHON_TRANSFER_DIRECTORY=/tmp
       - PYTHON_RUNNER_IMAGE=docker.1panel.live/seatable/seatable-python-runner:7.0.1
@@ -299,22 +288,20 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TZ=Asia/Shanghai
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - INNER_DTABLE_SERVER_URL=http://dtable-server:5000
       - INNER_DTABLE_DB_URL=http://seatable-server:7777
-      - DTABLE_WEB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
       - NON_ROOT=false
       - SEATABLE_LOG_TO_STDOUT=true
     depends_on:
@@ -340,17 +327,16 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TIME_ZONE=Asia/Shanghai
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - SEATABLE_AI_LLM_TIMEOUT=180
     depends_on:
       - mariadb

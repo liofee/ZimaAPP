@@ -2,33 +2,33 @@
   "apps": [
     {
       "id": "com.liofee.moviepilot",
-      "title": "MoviePilot",
-      "tagline": "NAS 媒体库自动化管理工具，自动追剧、刮削与整理"
+      "tagline": "NAS 媒体库自动化管理工具，自动追剧、刮削与整理",
+      "title": "MoviePilot"
     },
     {
       "id": "com.liofee.obsidian",
-      "title": "Obsidian",
-      "tagline": "本地优先的 Markdown 笔记与知识图谱工具"
+      "tagline": "本地优先的 Markdown 笔记与知识图谱工具",
+      "title": "Obsidian"
     },
     {
       "id": "com.liofee.plex",
-      "title": "Plex",
-      "tagline": "个人媒体服务器，串流电影、电视剧与音乐"
+      "tagline": "个人媒体服务器，串流电影、电视剧与音乐",
+      "title": "Plex"
     },
     {
       "id": "com.liofee.qbittorrent",
-      "title": "qBittorrent",
-      "tagline": "免费开源的 BitTorrent 下载客户端，提供 Web 界面"
+      "tagline": "免费开源的 BitTorrent 下载客户端，提供 Web 界面",
+      "title": "qBittorrent"
     },
     {
       "id": "com.liofee.seatable",
-      "title": "SeaTable",
-      "tagline": "私有化部署的无代码数据库与协同表格"
+      "tagline": "私有化部署的无代码数据库与协同表格",
+      "title": "SeaTable"
     },
     {
       "id": "com.liofee.transmission",
-      "title": "Transmission",
-      "tagline": "轻量的 BitTorrent 下载客户端，提供 Web 界面"
+      "tagline": "轻量的 BitTorrent 下载客户端，提供 Web 界面",
+      "title": "Transmission"
     }
   ]
 }

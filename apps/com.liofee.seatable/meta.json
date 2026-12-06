@@ -9,7 +9,7 @@
   ],
   "update_at": "2026-12-05",
   "tips": {
-    "before_install": "Fill in the secrets in .env (database/redis passwords, JWT and secret keys, admin email and password, hostname) before first launch; copy .env.example to .env if starting from scratch. Place the license file at /DATA/AppData/seatable/shared/seatable/seatable-license.txt before installing. Admin login is configured in .env (SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD). SEATABLE_SERVER_HOSTNAME defaults to the LAN address; for external access update it and the derived Seadoc/web URLs. Seadoc listens on port 6240. The SeaTable AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
+    "before_install": "Before first launch, create /DATA/AppData/seatable/.env (loaded via env_file, no need to place it in the app directory) and fill in the secrets; use .env.example as the template, and the five database password variables must share the same root password. Place the license file at /DATA/AppData/seatable/shared/seatable/seatable-license.txt before installing. Admin login is set by SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD. SEATABLE_SERVER_HOSTNAME defaults to the LAN address; when changing it, keep the derived Seadoc/web URLs in the .env in sync. Seadoc listens on port 6240. The AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
   },
   "website": "https://seatable.com/",
   "repo": "https://github.com/seatable",

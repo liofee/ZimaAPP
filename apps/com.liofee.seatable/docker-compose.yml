@@ -16,12 +16,6 @@ services:
       - type: bind
         source: ./config/seatable-nginx.conf
         target: /etc/nginx/sites-enabled/default
-      - type: bind
-        source: /DATA/AppData/seatable/seatable-license.txt
-        target: /shared/seatable/seatable-license.txt
-        read_only: false
-        bind:
-          create_host_path: false
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
@@ -70,12 +64,6 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
-      - type: bind
-        source: /DATA/AppData/seatable/seatable-license.txt
-        target: /shared/seatable/seatable-license.txt
-        read_only: false
-        bind:
-          create_host_path: false
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306

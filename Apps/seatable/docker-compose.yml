@@ -16,32 +16,24 @@ services:
       - type: bind
         source: ./config/seatable-nginx.conf
         target: /etc/nginx/sites-enabled/default
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
-      - INIT_SEATABLE_MYSQL_ROOT_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
-      - SECRET_KEY=${SECRET_KEY}
-      - SEATABLE_SERVER_HOSTNAME=${SEATABLE_SERVER_HOSTNAME}
       - SEATABLE_SERVER_PROTOCOL=http
-      - SEATABLE_ADMIN_EMAIL=${SEATABLE_ADMIN_EMAIL}
-      - SEATABLE_ADMIN_PASSWORD=${SEATABLE_ADMIN_PASSWORD}
       - TIME_ZONE=Asia/Shanghai
       - ENABLE_PYTHON_SCRIPT=true
       - PYTHON_SCHEDULER_URL=http://python-scheduler
-      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
       - ENABLE_SEATABLE_AI=true
       - INNER_SEATABLE_AI_SERVER_URL=http://seatable-ai:8888
       - ENABLE_SEADOC=true
-      - SEADOC_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}:6240
     depends_on:
       mariadb:
         condition: service_healthy
@@ -65,16 +57,15 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - TZ=Asia/Shanghai
       - INNER_DTABLE_WEB_SERVICE_URL=http://seatable-server:80
       - INNER_DTABLE_DB_URL=http://seatable-server:7777
@@ -99,8 +90,9 @@ services:
     container_name: mariadb
     restart: unless-stopped
     command: ["mariadbd", "--innodb_snapshot_isolation=OFF", "--max-allowed-packet=32M"]
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
-      - MYSQL_ROOT_PASSWORD=${MARIADB_PASSWORD}
       - MYSQL_LOG_CONSOLE=true
       - MARIADB_AUTO_UPGRADE=1
       - TZ=Asia/Shanghai
@@ -128,8 +120,8 @@ services:
     image: docker.1panel.live/library/redis:8.10-trixie
     container_name: redis
     restart: unless-stopped
-    environment:
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
+    env_file:
+      - /DATA/AppData/seatable/.env
     command:
       - /bin/sh
       - -c
@@ -150,19 +142,17 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
-      - SECRET_KEY=${SECRET_KEY}
       - SEATABLE_SERVER_HOSTNAME=127.0.0.1
       - SEATABLE_SERVER_PROTOCOL=http
       - TZ=Asia/Shanghai
@@ -197,16 +187,15 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/seadoc
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - DB_HOST=mariadb
       - DB_PORT=3306
       - DB_USER=root
-      - DB_PASSWORD=${MARIADB_PASSWORD}
       - DB_NAME=dtable_db
       - TIME_ZONE=Asia/Shanghai
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - NON_ROOT=false
-      - SEAHUB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
     depends_on:
       mariadb:
         condition: service_healthy
@@ -224,15 +213,13 @@ services:
     image: docker.1panel.live/seatable/seatable-python-scheduler:7.0.0
     container_name: python-scheduler
     restart: unless-stopped
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TIME_ZONE=Asia/Shanghai
       - DB_HOST=mariadb
-      - DB_ROOT_PASSWD=${MARIADB_PASSWORD}
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - PYTHON_SCHEDULER_AUTH_TOKEN=${PYTHON_SCHEDULER_AUTH_TOKEN}
-      - SEATABLE_SERVER_URL=http://${SEATABLE_SERVER_HOSTNAME}
       - PYTHON_SCHEDULER_LOG_LEVEL=WARNING
       - DELETE_LOG_DAYS=30
       - PYTHON_SCHEDULER_WINDOW_SECS=300
@@ -270,10 +257,11 @@ services:
     volumes:
       - "/var/run/docker.sock:/var/run/docker.sock"
       - "/tmp:/tmp"
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
       - PYTHON_SCHEDULER_URL=http://python-scheduler
       - PYTHON_TRANSFER_DIRECTORY=/tmp
       - PYTHON_RUNNER_IMAGE=docker.1panel.live/seatable/seatable-python-runner:7.0.1
@@ -311,22 +299,20 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TZ=Asia/Shanghai
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - SEATABLE_MYSQL_DB_SEAFILE_DB_NAME=seafile_db
       - SEATABLE_MYSQL_DB_CCNET_DB_NAME=ccnet_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - INNER_DTABLE_SERVER_URL=http://dtable-server:5000
       - INNER_DTABLE_DB_URL=http://seatable-server:7777
-      - DTABLE_WEB_SERVICE_URL=http://${SEATABLE_SERVER_HOSTNAME}
       - NON_ROOT=false
       - SEATABLE_LOG_TO_STDOUT=true
     depends_on:
@@ -352,17 +338,16 @@ services:
       - type: bind
         source: /DATA/AppData/seatable/shared
         target: /shared
+    env_file:
+      - /DATA/AppData/seatable/.env
     environment:
       - TIME_ZONE=Asia/Shanghai
       - SEATABLE_MYSQL_DB_HOST=mariadb
       - SEATABLE_MYSQL_DB_PORT=3306
       - SEATABLE_MYSQL_DB_USER=root
-      - SEATABLE_MYSQL_DB_PASSWORD=${MARIADB_PASSWORD}
       - SEATABLE_MYSQL_DB_DTABLE_DB_NAME=dtable_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
-      - REDIS_PASSWORD=${REDIS_PASSWORD}
-      - JWT_PRIVATE_KEY=${JWT_PRIVATE_KEY}
       - SEATABLE_AI_LLM_TIMEOUT=180
     depends_on:
       - mariadb
@@ -417,8 +402,8 @@ x-casaos:
     zh_CN: 首次收录到乐飞应用商店。
   tips:
     before_install:
-      en_US: "Fill in the secrets in .env (database/redis passwords, JWT and secret keys, admin email and password, hostname) before first launch; copy .env.example to .env if starting from scratch. Place the license file at /DATA/AppData/seatable/shared/seatable/seatable-license.txt before installing. Admin login is configured in .env (SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD). SEATABLE_SERVER_HOSTNAME defaults to the LAN address; for external access update it and the derived Seadoc/web URLs. Seadoc listens on port 6240. The SeaTable AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
-      zh_CN: "首次启动前请在 .env 中填写密钥（数据库/Redis 密码、JWT 与 SECRET 密钥、管理员邮箱与密码、主机地址）；全新部署可复制 .env.example 为 .env。授权文件 seatable-license.txt 需放在 /DATA/AppData/seatable/shared/seatable/seatable-license.txt。管理员账号密码在 .env 中配置（SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD）。SEATABLE_SERVER_HOSTNAME 默认为内网地址，外网访问时需同步修改主机地址及派生的 Seadoc/Web 地址。Seadoc 占用端口 6240。AI 后端已启用，需在管理后台配置大模型服务商与 API Key。数据持久化在 /DATA/AppData/seatable 下。"
+      en_US: "Before first launch, create /DATA/AppData/seatable/.env (loaded via env_file, no need to place it in the app directory) and fill in the secrets; use .env.example as the template, and the five database password variables must share the same root password. Place the license file at /DATA/AppData/seatable/shared/seatable/seatable-license.txt before installing. Admin login is set by SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD. SEATABLE_SERVER_HOSTNAME defaults to the LAN address; when changing it, keep the derived Seadoc/web URLs in the .env in sync. Seadoc listens on port 6240. The AI backend is enabled; configure the LLM provider and API key in the admin panel. Data persists under /DATA/AppData/seatable."
+      zh_CN: "首次启动前请在 /DATA/AppData/seatable/.env 中填写密钥（该文件由 env_file 加载，无需放入应用目录）；可参照 .env.example 模板填写，其中 5 个数据库密码变量须填同一个 root 密码。授权文件 seatable-license.txt 需放在 /DATA/AppData/seatable/shared/seatable/seatable-license.txt。管理员账号密码由 SEATABLE_ADMIN_EMAIL / SEATABLE_ADMIN_PASSWORD 配置。SEATABLE_SERVER_HOSTNAME 默认为内网地址，修改主机地址时需同步更新 .env 中派生的 Seadoc/Web 地址。Seadoc 占用端口 6240。AI 后端已启用，需在管理后台配置大模型服务商与 API Key。数据持久化在 /DATA/AppData/seatable 下。"
   website: https://seatable.com/
   repo: https://github.com/seatable
   docs: https://admin.seatable.com/installation/basic-setup/

@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.obsidian",
   "title": "Obsidian",
-  "tagline": "本地优先的 Markdown 笔记与知识图谱工具",
   "description": "Obsidian 是一款本地优先的 Markdown 笔记应用，可将笔记串联成知识图谱，支持大量社区插件与主题。本 LinuxServer.io 镜像通过 Selkies（KasmVNC）把桌面端推送到浏览器。",
   "release_note": "首次收录到乐飞应用商店。",
+  "tagline": "本地优先的 Markdown 笔记与知识图谱工具",
   "tips": {
     "before_install": "通过 3002 端口以 HTTPS 访问，使用自签证书，首次打开请在浏览器中接受证书警告。基础认证账号密码在 .env 中配置（OBSIDIAN_USER / OBSIDIAN_PASS）；如需修改，调整对应变量后重建容器。笔记库存放在容器 /notes（主机 /DATA/Notes），设置存于 /config。Electron 需要 1GB 共享内存，已内置；如需 GPU 加速可挂载 /dev/dri。"
   }

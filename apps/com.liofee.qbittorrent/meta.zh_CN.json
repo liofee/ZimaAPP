@@ -1,9 +1,9 @@
 {
   "id": "com.liofee.qbittorrent",
   "title": "qBittorrent",
-  "tagline": "免费开源的 BitTorrent 下载客户端，提供 Web 界面",
   "description": "qBittorrent 是一款使用 C++/Qt 编写、基于 libtorrent-rasterbar 的免费开源 BitTorrent 客户端，拥有简洁的 Web 界面、下载队列、RSS 订阅、内置搜索、带宽调度和 IP 过滤等功能。本镜像由 LinuxServer.io 团队提供。",
   "release_note": "首次收录到乐飞应用商店。",
+  "tagline": "免费开源的 BitTorrent 下载客户端，提供 Web 界面",
   "tips": {
     "before_install": "下载目录挂载到容器内 /downloads，对应主机 /DATA/Downloads，请确保该目录存在且对 PUID/PGID 1000 可写。首次启动 WebUI 用户名为 admin，临时密码会打印在容器日志中，登录后请立即修改。"
   }

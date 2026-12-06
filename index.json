@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-05T17:29:03Z",
+  "updated_at": "2026-12-06T00:51:05Z",
   "app_count": 6,
   "base_url": "https://cdn.jsdelivr.net/gh/liofee/ZimaAPP@gh-pages",
   "apps": [
@@ -22,7 +22,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.moviepilot/docker-compose.yml",
       "meta_url": "/apps/com.liofee.moviepilot/meta.json",
-      "content_hash": "e0a0750a",
+      "content_hash": "78645bb7",
       "version": "1.0.0"
     },
     {
@@ -43,7 +43,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.obsidian/docker-compose.yml",
       "meta_url": "/apps/com.liofee.obsidian/meta.json",
-      "content_hash": "3fb52fc4",
+      "content_hash": "f0c840e7",
       "version": "1.0.0"
     },
     {
@@ -64,7 +64,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.plex/docker-compose.yml",
       "meta_url": "/apps/com.liofee.plex/meta.json",
-      "content_hash": "e92e3b95",
+      "content_hash": "6c2a6c82",
       "version": "1.0.0"
     },
     {
@@ -85,7 +85,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.qbittorrent/docker-compose.yml",
       "meta_url": "/apps/com.liofee.qbittorrent/meta.json",
-      "content_hash": "39b33bb2",
+      "content_hash": "2cf0e130",
       "version": "1.0.0"
     },
     {
@@ -105,7 +105,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.seatable/docker-compose.yml",
       "meta_url": "/apps/com.liofee.seatable/meta.json",
-      "content_hash": "a0367337",
+      "content_hash": "b40033e8",
       "version": "1.0.0"
     },
     {
@@ -126,7 +126,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.liofee.transmission/docker-compose.yml",
       "meta_url": "/apps/com.liofee.transmission/meta.json",
-      "content_hash": "473bf37c",
+      "content_hash": "03845355",
       "version": "1.0.0"
     }
   ]
